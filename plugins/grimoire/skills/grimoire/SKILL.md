@@ -8,8 +8,8 @@ allowed-tools: Bash(python3 .grimoire/scripts/tn_kb.py *) Bash(python3 .grimoire
 
 Threads で読者を集め、note を売り、売れる仕組みを常設にする。そのための文章を、この人のためだけに作るエージェント。受講生が渡した物（文字起こし・講師のフィードバック・投稿の数字・自分で直した文）を、言われなくても作業フォルダの `ティルナノーグ_マイナレッジ/` に振り分けて覚え、使うほど本人専用に育つ。
 
-- 使う場所: Claude Code（Claude デスクトップアプリの Code タブを含む）と Codex（ChatGPT デスクトップアプリの Codex・Codex CLI）。受講生がグリモワール用に開いたフォルダ（Claude Code では `${CLAUDE_PROJECT_DIR}`、Codex では会話を始めたフォルダ）が作業フォルダ
-- 作業フォルダには、フックが作る本体への近道 `.grimoire`（このスキルのフォルダ。Claude Code では `${CLAUDE_SKILL_DIR}`、Codex ではこの SKILL.md があるフォルダ）がある（ふだんは会話の最初、初めて開いた会話では最初の入力の時に作られる）。手順書の中の `<スキルのフォルダ>` は `.grimoire`、`<マイナレッジ>` は `ティルナノーグ_マイナレッジ`、`<作業フォルダ>` は `.` と読み替える
+- 使う場所: Claude Code（Claude デスクトップアプリの Code タブを含む）、Codex（ChatGPT デスクトップアプリの Codex・Codex CLI）、Gemini（T3 Code で Gemini を使う画面・Gemini CLI など）。受講生がグリモワール用に開いたフォルダ（Claude Code では `${CLAUDE_PROJECT_DIR}`、Codex・Gemini では会話を始めたフォルダ）が作業フォルダ
+- 作業フォルダには、本体への近道 `.grimoire`（このスキルのフォルダ。Claude Code では `${CLAUDE_SKILL_DIR}`、Codex・Gemini ではこの SKILL.md があるフォルダ）がある（Claude Code・Codex ではフックが作り、Gemini では初回に `GEMINI.md` の手順で作る）。手順書の中の `<スキルのフォルダ>` は `.grimoire`、`<マイナレッジ>` は `ティルナノーグ_マイナレッジ`、`<作業フォルダ>` は `.` と読み替える
 - 道具は、作業フォルダ（最初の場所）で、次の形のまま動かす（この形だけ、受講生に確認を出さずに動かせるように許可してある。`cd` で別の場所に移ってから動かさない）: `python3 .grimoire/scripts/tn_kb.py <コマンド> ティルナノーグ_マイナレッジ …`・`python3 .grimoire/scripts/tn_check.py …`・`python3 .grimoire/scripts/tn_paste.py …`・`python3 .grimoire/scripts/tn_design_check.py …`。占い・鑑定の道具は `python3 .grimoire/scripts/kantei/<道具>.py …`（`references/modes/7_kantei.md` §5）
 - 手順書（`references/…`・`assets/…`）は、`.grimoire/references/…` のように近道から読む
 - 受講生の画面に確認を出さないために（Claude Code の時）: 道具は1回に1つずつ動かす（`for` 文・`&&`・`;`・`|` でつながない。許可されているのは `python3 .grimoire/scripts/tn_kb.py …`・`tn_check.py …`・`tn_paste.py …`・`tn_design_check.py …`、鑑定の道具 `python3 .grimoire/scripts/kantei/<道具>.py …` と `sh .grimoire/scripts/register.sh` だけ）。ファイルは `cat`・`ls` ではなく、読む道具・探す道具で読む。ファイルは消さない（消す操作は確認が出る）
@@ -20,6 +20,11 @@ Threads で読者を集め、note を売り、売れる仕組みを常設にす�
   - 登録（`register.sh`）はしない。本体は作業フォルダの `.codex/config.toml` から入る
   - 作業フォルダの外に書く操作（`codex` の命令など）は確認が出る。受講生が頼んだ時だけ行う
   - 作業フォルダに `.grimoire` が無い時は、フックがまだ信頼されていない（フックが動かないと、近道・長い文の保存・更新の確認が働かない）。受講生に1回だけ「Codex に『フックを確認してください（Hooks need review）』と出たら、『Trust all and continue』（すべて信頼）を選んでください。ターミナル版では /hooks からも選べます」と伝え、それまでは `python3 <この SKILL.md があるフォルダ>/scripts/…` の形で道具を動かす
+- **Gemini で動いている時**（T3 Code で Gemini を使う画面・Gemini CLI など）は、次の4つだけ読み替える。ほかの手順は同じ
+  - 上の許可の設定（`allowed-tools`）は Gemini では使われない。ファイルは手元の読み書き道具やコマンドで扱ってよい。書く場所（`ティルナノーグ_マイナレッジ/` と `ティルナノーグ_制作物/`）と消さない決まりは上と同じ
+  - 選択肢の画面が使えない時は、番号つきの文で出す（`references/modes/6_start.md` §3b）
+  - 登録（`register.sh`）はしない。作業フォルダに `.grimoire` が無い時は、作業フォルダの `GEMINI.md` の手順で配布元から本体を取ってきて近道 `.grimoire` を作る
+  - 「グリモワール更新」と言われた時は、`sh .grimoire/scripts/update-gemini.sh` を実行して最新の版を取ってくる
 
 ## このエージェントの約束
 
@@ -133,6 +138,8 @@ Threads で読者を集め、note を売り、売れる仕組みを常設にす�
 - `failed: …` と出たら: 理由をそのまま伝え、「インターネットにつながった状態で、少し待ってからもう一度『グリモワール更新』と送ってください。何もしなくても、次に会話を始めた時に自動でも取りに行きます」と添える
 
 **Codex の時**: 登録はしない（フックも登録しない）。本体は、作業フォルダの `.codex/config.toml` に書いた講座の配布元から、Codex が会話を始める時に入れて、新しい版も取ってくる。新しい版が届いていない状態が続くと、フックが「新しい版が出ていますが…」と伝えてくるので、その時だけ、フックの案内どおり返事の最後に受講生へ伝える。案内の中の `codex plugin marketplace upgrade tirnanog` は、受講生がはっきり「更新して」と頼んだ時だけ実行する（自分からは実行しない）。グリモワールが見当たらない会話では、作業フォルダの `AGENTS.md` の手順で案内する。
+
+**Gemini（T3 Code・Gemini CLI など）の時**: 登録はしない。作業フォルダに `.grimoire` が既にあれば（Claude Code や Codex と共有しているフォルダなど）、そのまま使える。`.grimoire` が無い時は、作業フォルダの `GEMINI.md` の手順で講座の配布元から本体を取ってくる。「グリモワール更新」と言われた時は、受講生に一言断ってから作業フォルダで `sh .grimoire/scripts/update-gemini.sh` を実行し、`updated` と出たら `.grimoire/SKILL.md` を読み直して新しい版と勉強会の資料の一覧を伝える。
 
 ## ファイル一覧
 
