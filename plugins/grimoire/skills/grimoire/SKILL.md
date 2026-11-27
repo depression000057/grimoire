@@ -1,6 +1,6 @@
 ---
 name: grimoire
-description: ティルナノーグ受講生のグリモワール。Threads投稿とnote・LP・ステップメール・LINE配信と占いの鑑定書を、本人の設定と手元で育つナレッジで作る。文字起こし・講師FB・数字・直した文を渡されたら、言われなくても覚えて次から使う。「グリモワール起動」「始動」で悩み別のメニューを出す。「Threads」「note」「ローンチ」「伸びない」「設定」「鑑定」「グリモワール更新」でも起動。
+description: ティルナノーグ受講生のグリモワール。Threads・note・LP・LINE配信・鑑定書を本人の設定と育つナレッジで作り、バズレコ導入・トークン連携・MCP接続も案内する。文字起こし・FB・数字は自動で記憶。「グリモワール起動」「始動」でメニュー。「Threads」「note」「ローンチ」「伸びない」「設定」「鑑定」「バズレコ」「グリモワール更新」でも起動。
 allowed-tools: Bash(python3 .grimoire/scripts/tn_kb.py *) Bash(python3 .grimoire/scripts/tn_check.py *) Bash(python3 .grimoire/scripts/tn_paste.py *) Bash(python3 .grimoire/scripts/tn_design_check.py *) Bash(sh .grimoire/scripts/register.sh) Bash(sh .grimoire/scripts/update.sh) Bash(python3 .grimoire/scripts/kantei/numerology.py *) Bash(python3 .grimoire/scripts/kantei/tarot.py *) Bash(python3 .grimoire/scripts/kantei/check_post.py *) Bash(python3 .grimoire/scripts/kantei/build_diagnosis_page.py *) Bash(python3 .grimoire/scripts/kantei/weekly_report.py *) Bash(python3 .grimoire/scripts/kantei/frames.py *) mcp__buzzreco__* mcp__threads-client__* mcp__threads_client__* Read Glob Grep Edit(/ティルナノーグ_マイナレッジ/**) Edit(/ティルナノーグ_制作物/**)
 ---
 
@@ -61,6 +61,7 @@ Threads で読者を集め、note を売り、売れる仕組みを常設にす�
 | 「セールスレター」「LP」「申し込みページ」「ステップメール」「X のポスト」「リールの冒頭」「教育が足りているか見て」「訴求を整理して」「この文章が売れない理由を見て」 | 売れる型（型を選び、設計シートの枠を埋めてから書く） | `references/sales-patterns/guide.md` |
 | 生年月日が書かれた／「鑑定」「鑑定書」「年運」「相性」「タロット」「数秘」／「占いの投稿」「スピの投稿」／「診断ページ」「GPTs を移したい」 | 7 占い・鑑定 | `references/modes/7_kantei.md` |
 | 「LINE の運用」「ステップ配信を作りたい」「LINE の登録はあるのに売れない」「配信が読まれない」「LINE の返信」 | 3 ローンチ→エバー（LINE の運用） | `references/knowledge/line-operations.md` |
+| 「バズレコの導入」「バズレコの使い方」「トークン連携」「マイバズレコ」「専用MCPをつなぎたい」「バズレコでエラー」「スマホでログインできない」 | バズレコ導入・トラブル解決アシスト | `references/knowledge/buzzreco-setup.md` |
 | 「全部のせ」（依頼と一緒に） | 依頼のモードで書き、品質工程の一覧を全部当てて、提出の最後に【全部のせの確かめ】を出す | `references/quality/pipeline.md` §8 |
 
 取り込み（4）と振り返り（5）を制作（1〜3）より先に置く理由: 新しいフィードバックや数字を先にカードにしてから書けば、その場で反映されるため。素材と一緒に「これで投稿作って」と言われた時も、先に取り込んでから書く。
@@ -153,6 +154,7 @@ Threads で読者を集め、note を売り、売れる仕組みを常設にす�
 | `references/knowledge/x-account-ops.md` | X（旧Twitter）のアカウント設計・日々の運用・アルゴリズム対策の相談の時 |
 | `references/knowledge/sales-launch-evergreen.md` | 導線・ローンチ・エバー化の時。再販の判断・売るための動画・値段の段は §9 |
 | `references/knowledge/line-operations.md` | LINE の登録から購入・返信・送り分けまでの運用の時 |
+| `references/knowledge/buzzreco-setup.md` | バズレコの導入・Threadsトークン直接入力・専用MCP接続・ログインやエラーのトラブル相談の時 |
 | `references/kantei/`・`assets/kantei/`・`scripts/kantei/` | 占い・鑑定のモード（7）の手順書・書式・道具。入口は `references/modes/7_kantei.md` |
 | `references/knowledge/note-writing.md` | note を設計・執筆する時 |
 | `references/quality/*.md` | 品質工程の各段 |
